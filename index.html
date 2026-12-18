@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Анастасия Довыденко — IT Sales · B2B</title>
+  <meta name="description" content="Анастасия Довыденко — начинающий специалист в IT-продажах: поиск и квалификация клиентов, выявление потребностей, презентация IT-решений. Минск / удалённо.">
+  <meta name="theme-color" content="#f3f1ec">
+  <meta property="og:title" content="Анастасия Довыденко — IT Sales · B2B">
+  <meta property="og:description" content="Перевожу язык IT&#8209;продуктов на язык задач бизнеса.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%236b1420'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='800' font-size='14' fill='white' text-anchor='middle' letter-spacing='-1'%3EAD%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,700;1,500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/portrait.webp" fetchpriority="high">
+
+  <!-- Дизайн-система: порядок подключения важен -->
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/wow.css">
+  <script>
+    document.documentElement.classList.add('js');
+    /* Интро-прелоадер: один раз за сессию и только если пользователь не отключил анимации */
+    try {
+      if (!sessionStorage.getItem('ad-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('is-intro');
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <!-- ================= HEADER: навигация = воронка сделки ================= -->
+  <header class="site-header" data-header>
+    <div class="site-header__bar">
+      <a href="#top" class="brand" aria-label="Анастасия Довыденко — на главную">
+        <span class="brand__mark" aria-hidden="true">AD</span>
+        <span class="brand__name">Anastasia Dovydenko</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ol class="pipeline" data-pipeline>
+          <li><a href="#about"><span class="pipeline__n">01</span>Знакомство</a></li>
+          <li><a href="#services"><span class="pipeline__n">02</span>Чем полезна</a></li>
+          <li><a href="#skills"><span class="pipeline__n">03</span>Навыки</a></li>
+          <li><a href="#approach"><span class="pipeline__n">04</span>Подход</a></li>
+          <li><a href="#contact"><span class="pipeline__n">05</span>Контакт</a></li>
+          <li><a class="pipeline__page" href="achievements.html"><span class="pipeline__n">↗</span>Мои достижения</a></li>
+        </ol>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="status status--link" href="#contact"><i class="dot" aria-hidden="true"></i>Открыта к стажировке</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Плавающая кнопка бургер-меню (появляется при скролле ниже hero и на мобильных) -->
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню" data-burger data-magnetic>
+    <span class="burger__lines" aria-hidden="true"><i></i><i></i></span>
+  </button>
+
+  <!-- Полноэкранное меню -->
+  <div class="menu" id="menu" data-menu aria-hidden="true">
+    <div class="menu__inner">
+      <div class="menu__nav-col">
+        <ol class="menu__list">
+          <li style="--i:0"><a href="#about"><span class="menu__n">01</span><span class="menu__text">Знакомство</span><span class="menu__arrow" aria-hidden="true">→</span></a></li>
+          <li style="--i:1"><a href="#services"><span class="menu__n">02</span><span class="menu__text">Чем полезна</span><span class="menu__arrow" aria-hidden="true">→</span></a></li>
+          <li style="--i:2"><a href="#skills"><span class="menu__n">03</span><span class="menu__text">Навыки</span><span class="menu__arrow" aria-hidden="true">→</span></a></li>
+          <li style="--i:3"><a href="#approach"><span class="menu__n">04</span><span class="menu__text">Подход</span><span class="menu__arrow" aria-hidden="true">→</span></a></li>
+          <li style="--i:4"><a href="#contact"><span class="menu__n">05</span><span class="menu__text">Контакт</span><span class="menu__arrow" aria-hidden="true">→</span></a></li>
+          <li style="--i:5"><a class="menu__link--accent" href="achievements.html"><span class="menu__n">↗</span><span class="menu__text">Мои достижения</span><span class="menu__arrow" aria-hidden="true">→</span></a></li>
+        </ol>
+      </div>
+
+      <aside class="menu__aside">
+        <div class="menu__card">
+          <span class="status menu__status"><i class="dot" aria-hidden="true"></i>Открыта к стажировке</span>
+          <p class="label label--inv menu__clock">Минск · <span data-menu-clock>--:--</span></p>
+        </div>
+
+        <div class="menu__contacts">
+          <p class="label label--inv">Быстрая связь</p>
+          <button class="menu__contact-btn" type="button" data-copy="anastasiadovydenko16@gmail.com">
+            <span>anastasiadovydenko16@gmail.com</span>
+            <span class="label label--inv" data-copy-label>Копировать</span>
+          </button>
+          <a class="menu__contact-btn" href="https://t.me/kittnww" target="_blank" rel="noopener">
+            <span>Telegram · @kittnww</span>
+            <span class="label label--inv">Написать ↗</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top" aria-labelledby="hero-name">
+      <div class="hero__stage">
+        <h1 class="hero__name" id="hero-name">
+          <span class="hero__l1" data-parallax="-0.12">Anastasia</span>
+          <span class="hero__l2" data-parallax="0.08">Dovydenko</span>
+        </h1>
+        <img class="hero__portrait"
+             src="assets/img/portrait.webp"
+             width="1400" height="1601"
+             fetchpriority="high"
+             alt="Анастасия Довыденко, чёрно-белый портрет">
+      </div>
+
+      <div class="hero__info">
+        <div class="hero__pitch">
+          <p class="label label--wine">IT Sales · B2B · Junior</p>
+          <h2 class="hero__title">Перевожу язык IT&#8209;продуктов на язык <em>задач бизнеса</em></h2>
+          <p class="hero__sub">Начинающий специалист по IT-продажам. Нахожу компании, которым продукт действительно нужен, выясняю их задачи и помогаю увидеть ценность решения.</p>
+          <div class="btn-row">
+            <a class="btn btn--wine" href="#contact">Начать диалог <span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="#approach">Как я работаю</a>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================= 01 · ABOUT ================= -->
+    <section class="section about" id="about" data-stage aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-head__meta" data-reveal>
+            <span class="label">01 / 05 — Lead</span>
+            <span class="label">Знакомство</span>
+          </div>
+          <h2 class="section-head__title" id="about-title" data-reveal>Обо мне</h2>
+        </header>
+
+        <div class="grid-12 about__body">
+          <div class="about__aside" data-reveal>
+            <figure class="about__mini">
+              <span class="label">Сейчас</span>
+              <p>Учусь на стыке IT и экономики, изучаю B2B-продажи и тренирую переговоры на практике.</p>
+            </figure>
+          </div>
+
+          <div class="about__main">
+            <p class="statement" data-reveal>
+              Мне интересны продажи, в которых сначала нужно <em>разобраться</em>&nbsp;— в продукте, в бизнесе клиента и в том, что на самом деле мешает ему расти.
+            </p>
+
+            <div class="about__facts">
+              <article class="fact" data-reveal style="--d:0">
+                <span class="label label--wine">Интересуюсь</span>
+                <h3 class="fact__title">Как компании покупают технологии</h3>
+                <p>B2B SaaS, CRM и автоматизация продаж, IT-аутсорсинг. Мне важно понимать не только продукт, но и путь клиента к решению о покупке.</p>
+              </article>
+              <article class="fact" data-reveal style="--d:1">
+                <span class="label label--wine">Подход</span>
+                <h3 class="fact__title">Сначала вопросы, потом презентация</h3>
+                <p>Не продаю «в лоб». Сначала выясняю ситуацию и критерии выбора, а уже потом показываю, как продукт решает конкретную задачу.</p>
+              </article>
+              <article class="fact" data-reveal style="--d:2">
+                <span class="label label--wine">Ищу</span>
+                <h3 class="fact__title">Команду, где можно расти</h3>
+                <p>Стажировку или junior-позицию: SDR / BDR, Sales Assistant, Junior Account Manager — с наставником и понятными метриками.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 02 · SERVICES ================= -->
+    <section class="section services" id="services" data-stage aria-labelledby="services-title">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-head__meta" data-reveal>
+            <span class="label">02 / 05 — Discovery</span>
+            <span class="label">Чем могу быть полезна</span>
+          </div>
+          <h2 class="section-head__title" id="services-title" data-reveal>Чем могу <em>быть полезна</em></h2>
+        </header>
+
+        <div class="grid-12 services__intro">
+          <p class="services__lead" data-reveal>Честно разделяю то, что уже получается уверенно, и то, что активно развиваю. Так проще сразу договориться об ожиданиях.</p>
+        </div>
+
+        <div class="svc-list" data-accordion>
+          <details class="svc" data-reveal>
+            <summary class="svc__row">
+              <span class="svc__n">01</span>
+              <span class="svc__title">Поиск и квалификация лидов</span>
+              <span class="svc__short">Нахожу компании, которым продукт может быть действительно полезен, — а не всех подряд.</span>
+              <span class="svc__lvl"><i class="lvl lvl--strong" aria-hidden="true"></i><span>Сильная сторона</span></span>
+              <span class="svc__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="svc__body">
+              <ul>
+                <li>Составляю портрет идеального клиента (ICP)</li>
+                <li>Ищу компании и ЛПР через LinkedIn и открытые источники</li>
+                <li>Квалифицирую по BANT: бюджет, полномочия, потребность, сроки</li>
+                <li>Собираю базу в CRM с понятными статусами</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="svc" data-reveal>
+            <summary class="svc__row">
+              <span class="svc__n">02</span>
+              <span class="svc__title">Первый контакт и outreach</span>
+              <span class="svc__short">Пишу письма и сообщения, на которые хочется ответить.</span>
+              <span class="svc__lvl"><i class="lvl lvl--strong" aria-hidden="true"></i><span>Сильная сторона</span></span>
+              <span class="svc__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="svc__body">
+              <ul>
+                <li>Персонализирую первое касание под компанию и роль собеседника</li>
+                <li>Выстраиваю цепочки follow-up без навязчивости</li>
+                <li>Тестирую формулировки и смотрю, что получает отклик</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="svc" data-reveal>
+            <summary class="svc__row">
+              <span class="svc__n">03</span>
+              <span class="svc__title">Выявление потребностей</span>
+              <span class="svc__short">Задаю вопросы, которые помогают клиенту самому сформулировать задачу.</span>
+              <span class="svc__lvl"><i class="lvl lvl--strong" aria-hidden="true"></i><span>Сильная сторона</span></span>
+              <span class="svc__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="svc__body">
+              <ul>
+                <li>Готовлю гипотезы о задачах клиента до звонка</li>
+                <li>Использую SPIN-вопросы: ситуация, проблема, последствия, ценность</li>
+                <li>Фиксирую боли и критерии выбора, резюмирую договорённости письменно</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="svc" data-reveal>
+            <summary class="svc__row">
+              <span class="svc__n">04</span>
+              <span class="svc__title">Презентация IT-решений</span>
+              <span class="svc__short">Объясняю продукт через выгоду конкретного клиента, а не через список функций.</span>
+              <span class="svc__lvl"><i class="lvl" aria-hidden="true"></i><span>Развиваю</span></span>
+              <span class="svc__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="svc__body">
+              <ul>
+                <li>Готовлю презентации и коммерческие предложения</li>
+                <li>Связываю функции продукта с задачами бизнеса и деньгами</li>
+                <li>Отрабатываю демо и ответы на частые вопросы</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="svc" data-reveal>
+            <summary class="svc__row">
+              <span class="svc__n">05</span>
+              <span class="svc__title">Сопровождение сделки в CRM</span>
+              <span class="svc__short">Слежу, чтобы ни один контакт не потерялся между этапами воронки.</span>
+              <span class="svc__lvl"><i class="lvl lvl--strong" aria-hidden="true"></i><span>Сильная сторона</span></span>
+              <span class="svc__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="svc__body">
+              <ul>
+                <li>Веду карточки сделок, статусы и задачи</li>
+                <li>Ставлю напоминания и не пропускаю follow-up</li>
+                <li>Готовлю простые отчёты по воронке в таблицах</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="svc" data-reveal>
+            <summary class="svc__row">
+              <span class="svc__n">06</span>
+              <span class="svc__title">Переговоры и возражения</span>
+              <span class="svc__short">Учусь вести переговоры так, чтобы обе стороны понимали, на что соглашаются.</span>
+              <span class="svc__lvl"><i class="lvl" aria-hidden="true"></i><span>Развиваю</span></span>
+              <span class="svc__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="svc__body">
+              <ul>
+                <li>Разбираю типовые возражения: «дорого», «не сейчас», «у нас уже есть»</li>
+                <li>Тренирую переговоры в ролевых кейсах</li>
+                <li>Учусь аргументировать через ценность, а не через скидку</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03 · SKILLS: технологии + hard/soft skills ================= -->
+    <section class="section skills" id="skills" data-stage aria-labelledby="skills-title">
+
+      <!-- 03.1 · Технологии, которыми я владею (тёмная полоса, CSS Grid) -->
+      <div class="tech" data-theme="dark">
+        <div class="container">
+          <header class="section-head">
+            <div class="section-head__meta" data-reveal>
+              <span class="label label--inv">03 / 05 — Qualification</span>
+              <span class="label label--inv">Технологии и навыки</span>
+            </div>
+            <h2 class="section-head__title" id="skills-title" data-reveal>Технологии, <em>которыми</em> я владею</h2>
+          </header>
+
+          <div class="grid-12 tech__intro">
+            <p class="tech__lead" data-reveal>Рабочий стек начинающего специалиста по B2B-продажам: от поиска компании в LinkedIn до сделки в CRM. Под каждым инструментом — этапы воронки, на которых я им пользуюсь.</p>
+            <p class="tech__hint label label--inv" data-reveal><span class="tech__hint-line" aria-hidden="true"></span>Стек · 9 инструментов</p>
+          </div>
+
+          <div class="tech-grid" data-tech-grid>
+            <!-- HubSpot — расширенная карточка с мини-воронкой -->
+            <article class="tech-card tech-card--hub" data-reveal data-spot style="--d:0">
+              <div class="tech-card__top">
+                <span class="tech-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="3.5" r="1.5"/><circle cx="19.5" cy="17" r="1.5"/><circle cx="4.5" cy="17" r="1.5"/><path d="M12 5v4M17.9 16.1 14.6 13.5M6.1 16.1l3.3-2.6"/></svg>
+                </span>
+                <span class="tech-card__n">T—01</span>
+              </div>
+              <div class="tech-card__body">
+                <p class="tech-card__kind">CRM · воронка</p>
+                <h3 class="tech-card__title">HubSpot</h3>
+                <p class="tech-card__text">Веду базу контактов и компаний, фиксирую звонки, письма и договорённости в карточке клиента.</p>
+                <ul class="tech-card__points">
+                  <li>Ведение сделок по этапам от лида до закрытия</li>
+                  <li>Задачи и напоминания на каждый follow-up</li>
+                </ul>
+              </div>
+              <ul class="tech-card__stages" aria-label="Этапы воронки">
+                <li>02 Контакт</li><li>05 Сделка</li>
+              </ul>
+            </article>
+
+            <article class="tech-card tech-card--btx" data-reveal data-spot style="--d:1">
+              <div class="tech-card__top">
+                <span class="tech-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="M9 4v16M15 4v16"/><path d="M5 8h2M5 11h2M11 8h2M17 8h2M17 11h2M17 14h2"/></svg>
+                </span>
+                <span class="tech-card__n">T—02</span>
+              </div>
+              <div class="tech-card__body">
+                <p class="tech-card__kind">CRM · задачи</p>
+                <h3 class="tech-card__title">Bitrix24</h3>
+                <p class="tech-card__text">Организую клиентскую базу, веду сделки в канбане и привязываю к ним задачи со сроками и ответственными.</p>
+                <ul class="tech-card__points">
+                  <li>Карточки сделок и канбан-воронка по этапам</li>
+                  <li>Задачи, напоминания и контроль сроков follow-up</li>
+                </ul>
+              </div>
+              <ul class="tech-card__stages" aria-label="Этапы воронки">
+                <li>02 Контакт</li><li>05 Сделка</li>
+              </ul>
+            </article>
+
+            <article class="tech-card tech-card--lnk" data-reveal data-spot style="--d:2">
+              <div class="tech-card__top">
+                <span class="tech-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.6-3.6 3.2-5.5 6.5-5.5 1.2 0 2.3.3 3.2.8"/><circle cx="17.5" cy="17" r="2.75"/><path d="m19.5 19 2 2"/></svg>
+                </span>
+                <span class="tech-card__n">T—03</span>
+              </div>
+              <div class="tech-card__body">
+                <p class="tech-card__kind">Prospecting</p>
+                <h3 class="tech-card__title">LinkedIn</h3>
+                <p class="tech-card__text">Ищу компании под портрет клиента и лиц, принимающих решения, изучаю их профили перед первым персональным сообщением.</p>
+                <ul class="tech-card__points">
+                  <li>Поиск целевых компаний под ICP и выход на ЛПР</li>
+                  <li>Изучение профиля и контекста до первого касания</li>
+                </ul>
+              </div>
+              <ul class="tech-card__stages" aria-label="Этапы воронки">
+                <li>01 Поиск</li><li>02 Контакт</li>
+              </ul>
+            </article>
+
+            <article class="tech-card tech-card--sht" data-reveal data-spot style="--d:0">
+              <div class="tech-card__top">
+                <span class="tech-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M3 14.5h18M9 4v16"/><path d="M12.5 17.5l2-2 1.5 1.5 2.5-3"/></svg>
+                </span>
+                <span class="tech-card__n">T—04</span>
+              </div>
+              <div class="tech-card__body">
+                <p class="tech-card__kind">Данные</p>
+                <h3 class="tech-card__title">Google Sheets / Excel</h3>
+                <p class="tech-card__text">Структурирую списки лидов, сегментирую данные фильтрами и сводными таблицами, считаю конверсию между этапами.</p>
+                <ul class="tech-card__points">
+                  <li>Базы лидов с фильтрами, тегами и сегментацией</li>
+                  <li>Сводные таблицы и учёт конверсии по этапам</li>
+                </ul>
+              </div>
+              <ul class="tech-card__stages" aria-label="Этапы воронки">
+                <li>01 Поиск</li><li>05 Сделка</li>
+              </ul>
+            </article>
+
+            <article class="tech-card tech-card--mtg" data-reveal data-spot style="--d:1">
+              <div class="tech-card__top">
+                <span class="tech-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+                </span>
+                <span class="tech-card__n">T—05</span>
+              </div>
+              <div class="tech-card__body">
+                <p class="tech-card__kind">Лидогенерация</p>
+                <h3 class="tech-card__title">Apollo.io</h3>
+                <p class="tech-card__text">Ищу целевые компании по фильтрам ICP, нахожу проверенные контакты ЛПР и собираю базы для аутрича.</p>
+                <ul class="tech-card__points">
+                  <li>Фильтрация компаний по индустрии, штату и географии</li>
+                  <li>Обогащение контактов и проверка рабочих email ЛПР</li>
+                </ul>
+              </div>
+              <ul class="tech-card__stages" aria-label="Этапы воронки">
+                <li>01 Поиск</li><li>02 Контакт</li>
+              </ul>
+            </article>
+
+            <article class="tech-card tech-card--cnv" data-reveal data-spot style="--d:2">
+              <div class="tech-card__top">
+                <span class="tech-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3.5 19 9l-3 9H8L5 9z"/><circle cx="12" cy="11.5" r="1.75"/><path d="M12 3.5v6.25M8 21h8"/></svg>
+                </span>
+                <span class="tech-card__n">T—06</span>
+              </div>
+              <div class="tech-card__body">
+                <p class="tech-card__kind">Визуал</p>
+                <h3 class="tech-card__title">Canva / Figma</h3>
+                <p class="tech-card__text">Оформляю презентации, коммерческие предложения и one-pager в едином стиле, чтобы ценность считывалась с первого слайда.</p>
+                <ul class="tech-card__points">
+                  <li>Коммерческие предложения и презентации под клиента</li>
+                  <li>Аккуратные one-pager материалы в едином стиле</li>
+                </ul>
+              </div>
+              <ul class="tech-card__stages" aria-label="Этапы воронки">
+                <li>04 Презентация</li>
+              </ul>
+            </article>
+
+            <article class="tech-card tech-card--mir" data-reveal data-spot style="--d:3">
+              <div class="tech-card__top">
+                <span class="tech-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M3 5h18l-3 5H6z"/><path d="M7 10h10l-2 5H9z"/><path d="M10 15h4v4h-4z"/></svg>
+                </span>
+                <span class="tech-card__n">T—07</span>
+              </div>
+              <div class="tech-card__body">
+                <p class="tech-card__kind">CRM · пайплайн</p>
+                <h3 class="tech-card__title">Pipedrive</h3>
+                <p class="tech-card__text">Веду визуальную воронку сделок по этапам, отслеживаю активность по клиентам и планирую следующие шаги.</p>
+                <ul class="tech-card__points">
+                  <li>Контроль движения сделок по стадиям пайплайна</li>
+                  <li>Планирование звонков, писем и напоминаний по сделкам</li>
+                </ul>
+              </div>
+              <ul class="tech-card__stages" aria-label="Этапы воронки">
+                <li>03 Discovery</li><li>05 Сделка</li>
+              </ul>
+            </article>
+
+            <article class="tech-card tech-card--ntn" data-reveal data-spot style="--d:0">
+              <div class="tech-card__top">
+                <span class="tech-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M5 3.5h10l4 4v13H5z"/><path d="M15 3.5v4h4"/><path d="M8.5 11h7M8.5 14h7M8.5 17h4"/></svg>
+                </span>
+                <span class="tech-card__n">T—08</span>
+              </div>
+              <div class="tech-card__body">
+                <p class="tech-card__kind">Организация</p>
+                <h3 class="tech-card__title">Notion</h3>
+                <p class="tech-card__text">Храню базу знаний о продукте, шаблоны писем, заметки по встречам и план рабочих задач на неделю.</p>
+                <ul class="tech-card__points">
+                  <li>База знаний по продукту и библиотека шаблонов писем</li>
+                  <li>Конспекты встреч, статусы и план задач на неделю</li>
+                </ul>
+              </div>
+              <ul class="tech-card__stages" aria-label="Этапы воронки">
+                <li>05 Сделка</li>
+              </ul>
+            </article>
+
+            <!-- AI — расширенная карточка с процессом «запрос → черновик → проверка» -->
+            <article class="tech-card tech-card--ai" data-reveal data-spot style="--d:1">
+              <div class="tech-card__top">
+                <span class="tech-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M10 3.5c.5 3.6 2.4 5.5 6 6-3.6.5-5.5 2.4-6 6-.5-3.6-2.4-5.5-6-6 3.6-.5 5.5-2.4 6-6z"/><path d="M18 14.5c.25 1.6 1 2.4 2.5 2.6-1.5.2-2.25 1-2.5 2.6-.25-1.6-1-2.4-2.5-2.6 1.5-.2 2.25-1 2.5-2.6z"/></svg>
+                </span>
+                <span class="tech-card__n">T—09</span>
+              </div>
+              <div class="tech-card__body">
+                <p class="tech-card__kind">AI-ассистент</p>
+                <h3 class="tech-card__title">AI-инструменты</h3>
+                <p class="tech-card__text">Ускоряю первичный ресёрч компаний, подготовку черновиков писем и структурирование заметок после звонков.</p>
+                <ul class="tech-card__points">
+                  <li>Быстрый сбор контекста и черновиков под клиента</li>
+                  <li>Проверка фактов по первоисточникам и ручная доработка</li>
+                </ul>
+              </div>
+              <ul class="tech-card__stages" aria-label="Этапы воронки">
+                <li>01 Поиск</li><li>02 Контакт</li>
+              </ul>
+            </article>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- 03.2 · Hard & Soft skills — дополнительное содержимое с фильтром по этапам -->
+      <div class="skills__extra">
+        <div class="container skills__layout">
+          <header class="skills__head" data-reveal>
+            <span class="label label--wine">Дополнительно · Hard &amp; Soft skills</span>
+            <h3 class="skills__title">Навыки <em>в контексте</em> сделки</h3>
+          </header>
+
+          <div class="skills__ctrl" data-reveal>
+            <div class="stage-tabs" role="tablist" aria-label="Этапы продажи" data-tabs>
+              <button class="stage-tab is-active" role="tab" aria-selected="true" data-filter="all">Все</button>
+              <button class="stage-tab" role="tab" aria-selected="false" data-filter="lead"><span>01</span>Поиск</button>
+              <button class="stage-tab" role="tab" aria-selected="false" data-filter="contact"><span>02</span>Контакт</button>
+              <button class="stage-tab" role="tab" aria-selected="false" data-filter="discovery"><span>03</span>Discovery</button>
+              <button class="stage-tab" role="tab" aria-selected="false" data-filter="pitch"><span>04</span>Презентация</button>
+              <button class="stage-tab" role="tab" aria-selected="false" data-filter="deal"><span>05</span>Сделка</button>
+            </div>
+          </div>
+
+          <div class="skills__board" data-board>
+            <div class="skill-col" data-reveal style="--d:0">
+              <div class="skill-col__head"><h3>Hard skills</h3></div>
+              <ul class="skill-list">
+                <li data-s="lead">Построение ICP</li>
+                <li data-s="lead">Квалификация по BANT</li>
+                <li data-s="lead discovery">Анализ рынка и конкурентов</li>
+                <li data-s="contact">Холодный outreach</li>
+                <li data-s="discovery">SPIN-вопросы</li>
+                <li data-s="pitch">Подготовка КП</li>
+                <li data-s="pitch deal">Основы SaaS-метрик: MRR, LTV, churn</li>
+                <li data-s="pitch deal">Работа с возражениями</li>
+                <li data-s="contact deal">Ведение воронки продаж</li>
+              </ul>
+            </div>
+            <div class="skill-col" data-reveal style="--d:1">
+              <div class="skill-col__head"><h3>Soft skills</h3></div>
+              <ul class="skill-list">
+                <li data-s="discovery contact">Активное слушание</li>
+                <li data-s="contact deal">Деловая переписка</li>
+                <li data-s="discovery pitch">Структурное мышление</li>
+                <li data-s="discovery">Эмпатия</li>
+                <li data-s="pitch">Публичные выступления</li>
+                <li data-s="contact">Устойчивость к отказам</li>
+                <li data-s="lead deal">Самоорганизация</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 04 · APPROACH ================= -->
+    <section class="section section--ink approach" id="approach" data-stage data-theme="dark" aria-labelledby="approach-title">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-head__meta" data-reveal>
+            <span class="label label--inv">04 / 05 — Proposal</span>
+            <span class="label label--inv">Подход</span>
+          </div>
+          <h2 class="section-head__title" id="approach-title" data-reveal>Как я <em>работаю</em></h2>
+        </header>
+
+        <ol class="steps" data-steps>
+          <li class="step" data-reveal style="--d:0">
+            <span class="step__n">01</span>
+            <h3 class="step__title">Исследую</h3>
+            <p>До первого письма изучаю компанию: чем она живёт, кто конкуренты и где может «болеть».</p>
+          </li>
+          <li class="step" data-reveal style="--d:1">
+            <span class="step__n">02</span>
+            <h3 class="step__title">Спрашиваю</h3>
+            <p>На встрече больше слушаю, чем говорю. Цель — понять ситуацию клиента, а не продать с порога.</p>
+          </li>
+          <li class="step" data-reveal style="--d:2">
+            <span class="step__n">03</span>
+            <h3 class="step__title">Связываю</h3>
+            <p>Соотношу задачу с возможностями продукта и честно говорю, если решение не подходит.</p>
+          </li>
+          <li class="step" data-reveal style="--d:3">
+            <span class="step__n">04</span>
+            <h3 class="step__title">Договариваюсь</h3>
+            <p>Фиксирую следующие шаги, сроки и ответственных — письменно, сразу после разговора.</p>
+          </li>
+          <li class="step" data-reveal style="--d:4">
+            <span class="step__n">05</span>
+            <h3 class="step__title">Остаюсь на связи</h3>
+            <p>Возвращаюсь с обещанным в срок. Подписанный договор — начало отношений, а не финал.</p>
+          </li>
+        </ol>
+
+        <div class="grid-12 approach__bottom">
+          <!-- Демонстрация навыка: фрагмент discovery-звонка -->
+          <figure class="call" data-call data-reveal>
+            <figcaption class="call__head">
+              <span class="label label--inv"><i class="dot dot--signal" aria-hidden="true"></i>Discovery-звонок · фрагмент</span>
+              <span class="label label--inv call__time" data-call-time>00:00</span>
+            </figcaption>
+            <ol class="call__log">
+              <li class="msg msg--them"><span class="msg__who">Клиент</span><p>Нам нужна CRM. Сколько стоит?</p></li>
+              <li class="msg msg--me"><span class="msg__who">Анастасия</span><p>Расскажу. А чтобы предложить подходящий вариант — где сейчас теряются заявки?</p></li>
+              <li class="msg msg--them"><span class="msg__who">Клиент</span><p>Менеджеры ведут всё в Excel, часть заявок просто забывают.</p></li>
+              <li class="msg msg--me"><span class="msg__who">Анастасия</span><p>Сколько заявок в месяц примерно? И кто смотрит отчёты — вы или руководитель отдела?</p></li>
+            </ol>
+            <p class="call__typing" aria-hidden="true"><span></span><span></span><span></span></p>
+          </figure>
+
+          <div class="principles">
+            <p class="label label--inv" data-reveal>Принципы</p>
+            <ul>
+              <li data-reveal style="--d:0">
+                <h3>Цена без контекста — просто цифра</h3>
+                <p>Сначала понимаю задачу, потом говорю о стоимости. Так клиент сравнивает ценность, а не прайсы.</p>
+              </li>
+              <li data-reveal style="--d:1">
+                <h3>Follow-up в течение 24 часов</h3>
+                <p>После каждой встречи — короткое письмо: что обсудили, что дальше и кто за что отвечает.</p>
+              </li>
+              <li data-reveal style="--d:2">
+                <h3>Не продаю то, что не нужно</h3>
+                <p>Неподходящая сделка сегодня — потерянное доверие завтра. Честный отказ тоже результат.</p>
+              </li>
+            </ul>
+            <a class="approach__sim-link label label--inv" href="#simulator" data-reveal>Попробовать подход на практике — тренажёр возражений ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BONUS · ТРЕНАЖЁР ВОЗРАЖЕНИЙ (интерактивная игра) ================= -->
+    <section class="section sim" id="simulator" aria-labelledby="sim-title">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-head__meta" data-reveal>
+            <span class="label">Бонус — Practice</span>
+            <span class="label">Тренажёр возражений</span>
+          </div>
+          <h2 class="section-head__title" id="sim-title" data-reveal>Закройте <em>сделку</em> сами</h2>
+        </header>
+
+        <div class="grid-12 sim__body" data-sim>
+          <!-- Левая колонка: правила + метрики -->
+          <aside class="sim__side" data-reveal>
+            <div class="sim__panel">
+              <div class="sim__meter">
+                <div class="sim__gauge" aria-live="polite">
+                  <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="sim__gauge-track" cx="60" cy="60" r="52"/>
+                    <circle class="sim__gauge-bar" cx="60" cy="60" r="52" data-sim-ring/>
+                  </svg>
+                  <div class="sim__gauge-val">
+                    <span class="sim__pct"><span data-sim-pct>10</span>%</span>
+                  </div>
+                </div>
+                <div class="sim__meter-info">
+                  <span class="label">Вероятность сделки</span>
+                  <p class="sim__meter-goal">Цель: набрать 70%+, чтобы закрыть сделку</p>
+                  <p class="label sim__best">Лучший результат: <span data-sim-best>—</span></p>
+                </div>
+              </div>
+
+              <ol class="sim__funnel" data-sim-funnel aria-label="Прогресс по раундам">
+                <li><span>01</span>Цена</li>
+                <li><span>02</span>Статус-кво</li>
+                <li><span>03</span>«Пришлите КП»</li>
+                <li><span>04</span>«Не сейчас»</li>
+                <li><span>05</span>Конкурент</li>
+              </ol>
+            </div>
+          </aside>
+
+          <!-- Правая колонка: «звонок» -->
+          <div class="sim__stage" data-reveal style="--d:1">
+            <div class="sim__phone">
+              <div class="sim__phone-head">
+                <div class="sim__persona">
+                  <span class="sim__avatar" aria-hidden="true">ОК</span>
+                  <span>
+                    <b>Ольга К.</b>
+                    <span class="label label--inv">Коммерческий директор · дистрибуция · 25 менеджеров</span>
+                  </span>
+                </div>
+                <span class="label label--inv sim__round" data-sim-round>Раунд 0 / 5</span>
+              </div>
+              <div class="sim__screen" data-sim-screen aria-live="polite">
+                <!-- Наполняется из wow.js. Фолбэк без JS: -->
+                <p class="sim__nojs">Включите JavaScript, чтобы сыграть в тренажёр.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 05 · CONTACT ================= -->
+    <section class="section contact" id="contact" data-stage data-theme="wine" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-head__meta" data-reveal>
+            <span class="label label--inv">05 / 05 — Closed-won</span>
+            <span class="label label--inv">Контакт</span>
+          </div>
+        </header>
+
+        <h2 class="contact__title" id="contact-title" data-reveal>Давайте <em>обсудим</em>, чем я могу быть полезна вашей команде</h2>
+
+        <div class="grid-12 contact__body">
+          <div class="contact__left" data-reveal>
+            <p class="contact__lead">Открыта к стажировкам и junior-позициям в IT-продажах. Отвечаю в течение рабочего дня.</p>
+            <ul class="contact__roles" aria-label="Интересующие позиции">
+              <li class="chip">SDR / BDR</li>
+              <li class="chip">Sales Assistant</li>
+              <li class="chip">Junior Account Manager</li>
+              <li class="chip">Стажировка</li>
+            </ul>
+            <p class="contact__clock label label--inv"><i class="dot" aria-hidden="true"></i>Минск · <span data-clock>--:--</span> · <span data-clock-note>на связи</span></p>
+          </div>
+
+          <ul class="channels" data-reveal>
+            <li>
+              <button class="channel" type="button" data-copy="anastasiadovydenko16@gmail.com">
+                <span class="label label--inv">Email</span>
+                <span class="channel__value">anastasiadovydenko16@gmail.com</span>
+                <span class="channel__act" data-copy-label>Копировать</span>
+              </button>
+            </li>
+            <li>
+              <a class="channel" href="https://t.me/kittnww" target="_blank" rel="noopener">
+                <span class="label label--inv">Telegram</span>
+                <span class="channel__value">@kittnww</span>
+                <span class="channel__act">Написать ↗</span>
+              </a>
+            </li>
+            <li>
+              <a class="channel" href="https://www.linkedin.com/" target="_blank" rel="noopener">
+                <span class="label label--inv">LinkedIn</span>
+                <span class="channel__value">Anastasia Dovydenko</span>
+                <span class="channel__act">Профиль ↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid-12 contact-fb" data-reveal>
+          <div class="contact-fb__aside">
+            <span class="label label--inv">Обратная связь · Forminit</span>
+            <h3 class="contact-fb__title">Оставьте отзыв о сайте</h3>
+            <p class="contact-fb__lead">Буду рада честному мнению: что понравилось в портфолио, а что можно улучшить.</p>
+          </div>
+
+          <form class="contact-fb__form"
+                action="https://forminit.com/f/zmk95fyj2ja"
+                method="POST"
+                accept-charset="UTF-8"
+                data-feedback-form
+                data-forminit-id="zmk95fyj2ja">
+
+            <div class="contact-fb__row">
+              <div class="contact-fb__field">
+                <label class="label label--inv" for="fb-name">Имя *</label>
+                <input class="contact-fb__input" id="fb-name" name="fi-sender-fullName" type="text" required maxlength="80" placeholder="Например, Иван" autocomplete="name">
+              </div>
+
+              <div class="contact-fb__field">
+                <label class="label label--inv" for="fb-contact">Email или Telegram</label>
+                <input class="contact-fb__input" id="fb-contact" name="fi-text-contact" type="text" maxlength="120" placeholder="name@example.com или @username" autocomplete="email">
+              </div>
+            </div>
+
+            <fieldset class="contact-fb__field contact-fb__field--rating">
+              <legend class="label label--inv">Оценка сайта *</legend>
+              <div class="contact-fb__rating" role="radiogroup" aria-label="Оценка от 1 до 5">
+                <label class="contact-fb__rate"><input type="radio" name="fi-rating-experience" value="1" required><span>1</span></label>
+                <label class="contact-fb__rate"><input type="radio" name="fi-rating-experience" value="2"><span>2</span></label>
+                <label class="contact-fb__rate"><input type="radio" name="fi-rating-experience" value="3"><span>3</span></label>
+                <label class="contact-fb__rate"><input type="radio" name="fi-rating-experience" value="4"><span>4</span></label>
+                <label class="contact-fb__rate"><input type="radio" name="fi-rating-experience" value="5"><span>5</span></label>
+              </div>
+            </fieldset>
+
+            <div class="contact-fb__field">
+              <label class="label label--inv" for="fb-message">Ваш отзыв *</label>
+              <textarea class="contact-fb__textarea" id="fb-message" name="fi-text-feedback" rows="3" required maxlength="1500" placeholder="Что понравилось, а что стоит доработать?"></textarea>
+            </div>
+
+            <div class="contact-fb__foot">
+              <button class="btn btn--paper" type="submit" data-feedback-submit>
+                <span data-feedback-btn-text>Отправить отзыв</span>
+                <span class="btn__arrow" aria-hidden="true">→</span>
+              </button>
+              <p class="contact-fb__status" role="status" aria-live="polite" data-feedback-status></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span class="label label--inv">© 2026 Anastasia Dovydenko</span>
+      <a class="label label--inv site-footer__top" href="#top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <script src="https://forminit.com/sdk/v1/forminit.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/wow.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,769 @@
+/* ==========================================================================
+   COMPONENTS — переиспользуемые элементы дизайн-системы
+   label · btn · status · chip · section-head · header/pipeline · menu · toast
+   ========================================================================== */
+
+/* ---------- Label: моноширинная мета-подпись ---------- */
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-family: var(--f-mono);
+  font-size: var(--fs-label);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--c-text-3);
+}
+
+.label--wine {
+  color: var(--c-wine);
+}
+
+.label--inv {
+  color: var(--c-text-inv-2);
+}
+
+/* ---------- Status dot ---------- */
+.dot {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c-live);
+}
+
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: pulse 2.4s var(--ease-out) infinite;
+}
+
+.dot--wine {
+  background: var(--c-wine);
+}
+
+.dot--signal {
+  background: var(--c-signal);
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  70%, 100% { transform: scale(3.2); opacity: 0; }
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-family: var(--f-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-text-2);
+  white-space: nowrap;
+}
+
+/* статус в шапке — ссылка на контакт, подсветка как в основном меню */
+.status--link {
+  text-decoration: none;
+  transition: color var(--t-fast);
+}
+
+.status--link:hover {
+  color: var(--c-ink);
+}
+
+.is-dark .status--link:hover,
+.is-wine .status--link:hover {
+  color: var(--c-paper);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  --btn-bg: var(--c-ink);
+  --btn-fg: var(--c-paper);
+  --btn-fill: var(--c-wine);
+  --btn-fg-hover: var(--c-white);
+  --btn-bd: var(--btn-bg);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+  min-height: 52px;
+  padding: 0 var(--s-5);
+  border: 1px solid var(--btn-bd);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition: color var(--t-med) var(--ease-out), border-color var(--t-med) var(--ease-out);
+}
+
+/* Заливка «вытекает» снизу — единый hover-жест всех кнопок */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-fill);
+  transform: translateY(101%);
+  transition: transform var(--t-med) var(--ease-out);
+}
+
+.btn:hover {
+  color: var(--btn-fg-hover);
+  border-color: var(--btn-fill);
+}
+
+.btn:hover::before {
+  transform: none;
+}
+
+.btn__arrow {
+  display: inline-block;
+  transition: transform var(--t-med) var(--ease-out);
+}
+
+.btn:hover .btn__arrow {
+  transform: translateX(4px);
+}
+
+.btn--wine {
+  --btn-bg: var(--c-wine);
+  --btn-fill: var(--c-ink);
+}
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--c-ink);
+  --btn-bd: var(--c-line-strong);
+  --btn-fill: var(--c-ink);
+  --btn-fg-hover: var(--c-paper);
+}
+
+.btn--paper {
+  --btn-bg: var(--c-paper);
+  --btn-fg: var(--c-ink);
+  --btn-fill: var(--c-ink);
+  --btn-fg-hover: var(--c-paper);
+}
+
+.btn--sm {
+  min-height: 38px;
+  padding: 0 var(--s-4);
+  font-family: var(--f-mono);
+  font-size: var(--fs-label);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+/* ---------- Chip ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 7px 12px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-pill);
+  font-family: var(--f-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---------- Section head: номер этапа + стадия сделки + заголовок ---------- */
+.section-head {
+  margin-bottom: clamp(28px, 3.5vw, 56px);
+}
+
+.section-head__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-4);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--c-line-strong);
+}
+
+.section-head__title {
+  margin-top: clamp(16px, 2vw, 28px);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.055em;
+}
+
+.section-head__title em {
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.section--ink .section-head__meta {
+  border-color: var(--c-line-inv);
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-header);
+  height: var(--head-h);
+  background: rgba(243, 241, 236, 0.82);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid var(--c-line);
+  transition: background var(--t-med), border-color var(--t-med), color var(--t-med);
+}
+
+/* На тёмных секциях хедер инвертируется */
+.site-header.is-dark {
+  background: rgba(14, 14, 16, 0.82);
+  border-color: var(--c-line-inv);
+  color: var(--c-paper);
+}
+
+.site-header.is-wine {
+  background: rgba(107, 20, 32, 0.86);
+  border-color: rgba(243, 241, 236, 0.18);
+  color: var(--c-paper);
+}
+
+.site-header__bar {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--s-5);
+  padding-inline: var(--pad);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  justify-self: start;
+}
+
+/* имя в логотипе — тот же шрифт и стиль, что у пунктов меню */
+.brand__name {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: var(--c-wine);
+  color: var(--c-white);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  transition: transform var(--t-med) var(--ease-out);
+}
+
+.brand:hover .brand__mark {
+  transform: rotate(-90deg);
+}
+
+.is-wine .brand__mark {
+  background: var(--c-paper);
+  color: var(--c-wine);
+}
+
+/* Pipeline-навигация: каждый пункт — этап сделки с индикатором прогресса */
+.pipeline {
+  display: flex;
+  align-items: stretch;
+  height: var(--head-h);
+}
+
+.pipeline a {
+  --p: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: 100%;
+  padding: 0 clamp(10px, 1.2vw, 18px);
+  font-family: var(--f-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--c-text-2);
+  transition: color var(--t-fast);
+}
+
+.is-dark .pipeline a,
+.is-wine .pipeline a {
+  color: var(--c-text-inv-2);
+}
+
+.pipeline a:hover,
+.pipeline a.is-active {
+  color: var(--c-ink);
+}
+
+.is-dark .pipeline a:hover,
+.is-dark .pipeline a.is-active,
+.is-wine .pipeline a:hover,
+.is-wine .pipeline a.is-active {
+  color: var(--c-paper);
+}
+
+.pipeline__n {
+  opacity: 0.55;
+}
+
+/* дорожка */
+.pipeline a::before,
+.pipeline a::after {
+  content: "";
+  position: absolute;
+  left: clamp(10px, 1.2vw, 18px);
+  right: clamp(10px, 1.2vw, 18px);
+  bottom: -1px;
+  height: 2px;
+}
+
+.pipeline a::before {
+  background: var(--c-line);
+}
+
+/* заполнение = прогресс чтения секции */
+.pipeline a::after {
+  background: var(--c-wine);
+  transform: scaleX(var(--p));
+  transform-origin: left;
+}
+
+.is-dark .pipeline a::after {
+  background: var(--c-signal);
+}
+
+.is-wine .pipeline a::after {
+  background: var(--c-paper);
+}
+
+/* Отдельная вкладка / страница в навигации */
+.pipeline a.pipeline__page {
+  margin-left: var(--s-2);
+  padding-left: clamp(14px, 1.5vw, 22px);
+  border-left: 1px solid var(--c-line);
+  color: var(--c-wine);
+}
+
+.is-dark .pipeline a.pipeline__page,
+.is-wine .pipeline a.pipeline__page {
+  border-left-color: var(--c-line-inv);
+  color: var(--c-paper);
+}
+
+.pipeline a.pipeline__page.is-active {
+  --p: 1;
+}
+
+.site-header__actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.is-dark .status,
+.is-wine .status {
+  color: var(--c-text-inv-2);
+}
+
+.is-dark .btn--wine {
+  --btn-fill: var(--c-paper);
+  --btn-fg-hover: var(--c-ink);
+}
+
+.is-wine .btn--wine {
+  --btn-bg: var(--c-paper);
+  --btn-fg: var(--c-wine);
+  --btn-fill: var(--c-ink);
+  --btn-fg-hover: var(--c-paper);
+}
+
+/* Скрытие строки шапки при скролле ниже главного экрана */
+.site-header {
+  transition: transform 0.45s var(--ease-out), opacity 0.35s var(--ease-out), background var(--t-med), border-color var(--t-med), color var(--t-med);
+}
+
+.site-header.is-collapsed {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Бургер — чистая круглая кнопка-значок в правом верхнем углу */
+.burger {
+  position: fixed;
+  top: 16px;
+  right: var(--pad);
+  z-index: calc(var(--z-menu) + 10);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(14, 14, 16, 0.16);
+  background: var(--c-paper);
+  color: var(--c-ink);
+  box-shadow: 0 8px 24px rgba(14, 14, 16, 0.16);
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.86) translateY(-8px);
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease-out),
+              transform 0.35s var(--ease-out),
+              background var(--t-fast) var(--ease-out),
+              border-color var(--t-fast) var(--ease-out),
+              color var(--t-fast) var(--ease-out),
+              box-shadow var(--t-fast) var(--ease-out);
+}
+
+.burger.is-visible,
+.burger[aria-expanded="true"] {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+}
+
+.burger:hover,
+.burger:focus-visible {
+  background: var(--c-wine-2);
+  border-color: var(--c-wine-2);
+  color: var(--c-paper);
+  box-shadow: 0 10px 28px rgba(107, 20, 32, 0.32);
+}
+
+.burger__lines {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 14px;
+  gap: 6px;
+}
+
+.burger__lines i {
+  display: block;
+  width: 20px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.35s var(--ease-io), width 0.25s var(--ease-out);
+}
+
+.burger__lines i:last-child {
+  width: 14px;
+}
+
+.burger:hover .burger__lines i:last-child {
+  width: 20px;
+}
+
+.burger[aria-expanded="true"] {
+  background: var(--c-wine-2);
+  border-color: var(--c-wine-2);
+  color: var(--c-paper);
+}
+
+.burger[aria-expanded="true"] .burger__lines i {
+  width: 18px;
+}
+
+.burger[aria-expanded="true"] .burger__lines i:first-child {
+  transform: translateY(3.75px) rotate(45deg);
+}
+
+.burger[aria-expanded="true"] .burger__lines i:last-child {
+  transform: translateY(-3.75px) rotate(-45deg);
+}
+
+/* ---------- Полноэкранное редакционное меню ---------- */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menu);
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(138, 28, 43, 0.26), transparent 46%),
+    repeating-linear-gradient(90deg, transparent 0 calc(100% / 12 - 1px), rgba(243, 241, 236, 0.04) calc(100% / 12 - 1px) calc(100% / 12)),
+    var(--c-ink);
+  color: var(--c-paper);
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.68s cubic-bezier(0.76, 0, 0.24, 1), visibility 0s linear 0.68s;
+}
+
+.menu.is-open {
+  visibility: visible;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.68s cubic-bezier(0.76, 0, 0.24, 1), visibility 0s linear 0s;
+}
+
+.menu__inner {
+  max-width: var(--max-w);
+  min-height: 100%;
+  margin: 0 auto;
+  padding: clamp(72px, 9vh, 104px) var(--pad) clamp(32px, 5vh, 56px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+
+.menu__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu__list li {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.45s var(--ease-out), transform 0.55s var(--ease-out);
+  transition-delay: 0s;
+}
+
+.menu.is-open .menu__list li {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(0.14s + var(--i, 0) * 50ms);
+}
+
+/* Шрифт пунктов меню — как у моно-меток (JetBrains Mono, uppercase) */
+.menu__list a {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: var(--s-4);
+  padding: clamp(14px, 2.2vh, 22px) 0;
+  border-bottom: 1px solid var(--c-line-inv);
+  font-family: var(--f-mono);
+  font-size: clamp(16px, 2vw, 24px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  transition: transform 0.3s var(--ease-out), opacity 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.menu__list:hover a {
+  opacity: 0.34;
+}
+
+.menu__list a:hover,
+.menu__list a:focus-visible {
+  opacity: 1;
+  transform: translateX(12px);
+  border-bottom-color: var(--c-signal);
+}
+
+.menu__n {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-inv-2);
+  transition: color 0.25s ease;
+}
+
+.menu__list a:hover .menu__n,
+.menu__list a:focus-visible .menu__n,
+.menu__link--accent .menu__n {
+  color: var(--c-signal);
+}
+
+.menu__arrow {
+  font-size: 16px;
+  color: var(--c-signal);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.25s ease, transform 0.3s var(--ease-out);
+}
+
+.menu__list a:hover .menu__arrow,
+.menu__list a:focus-visible .menu__arrow {
+  opacity: 1;
+  transform: none;
+}
+
+.menu__aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  padding-left: clamp(20px, 3vw, 44px);
+  border-left: 1px solid var(--c-line-inv);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.45s var(--ease-out), transform 0.55s var(--ease-out);
+}
+
+.menu.is-open .menu__aside {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.28s;
+}
+
+.menu__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  background: var(--c-ink-2);
+  border: 1px solid var(--c-line-inv);
+}
+
+.menu__status {
+  color: var(--c-paper);
+}
+
+.menu__clock {
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--c-line-inv);
+  color: var(--c-text-inv-2);
+}
+
+.menu__contacts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.menu__contact-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--c-line-inv);
+  background: transparent;
+  color: var(--c-paper);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--t-fast), background var(--t-fast);
+}
+
+.menu__contact-btn:hover {
+  border-color: var(--c-signal);
+  background: var(--c-ink-2);
+}
+
+@media (max-width: 1180px) {
+  .burger {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 960px) {
+  .menu__inner {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .menu__aside {
+    padding-left: 0;
+    padding-top: var(--s-5);
+    border-left: 0;
+    border-top: 1px solid var(--c-line-inv);
+  }
+}
+
+@media (max-width: 520px) {
+  .burger {
+    width: 44px;
+    height: 44px;
+    top: 12px;
+  }
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 12px 18px;
+  background: var(--c-ink);
+  color: var(--c-paper);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  pointer-events: none;
+  transition: opacity var(--t-med) var(--ease-out), transform var(--t-med) var(--ease-out);
+}
+
+.toast.is-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Адаптив компонентов ---------- */
+@media (max-width: 1180px) {
+  .site-nav,
+  .site-header__actions .status {
+    display: none;
+  }
+
+  .site-header__bar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .burger {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header__actions .btn {
+    display: none;
+  }
+
+  .brand__name {
+    font-size: 11px;
+  }
+}
+
+.pipeline a { white-space: nowrap; }

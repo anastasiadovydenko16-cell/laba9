@@ -1,0 +1,901 @@
+/* ==========================================================================
+   WOW.CSS — интерактивные «фишки» поверх дизайн-системы
+   intro-прелоадер · кастомный курсор · командная палитра (Ctrl/⌘ K)
+   · тренажёр возражений · конфетти · 3D-наклон карточек
+   Все значения берутся из tokens.css, поэтому стиль не выбивается из сайта.
+   ========================================================================== */
+
+:root {
+  --z-confetti: 140;
+  --z-intro: 200;
+}
+
+/* ==========================================================================
+   1. INTRO-ПРЕЛОАДЕР «Pipeline loading»
+   ========================================================================== */
+/* Заглушка до загрузки JS: закрывает страницу, чтобы не было «мигания».
+   Если JS не загрузился — сама исчезает через 3.5 с (фолбэк). */
+.is-intro body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-intro);
+  background: var(--c-ink);
+  animation: intro-failsafe 0.4s linear 3.5s forwards;
+}
+
+@keyframes intro-failsafe {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* Пока идёт интро — первое появление hero стоит на паузе */
+.is-intro .hero__l1,
+.is-intro .hero__l2,
+.is-intro .hero__portrait,
+.is-intro .hero__pitch {
+  animation-play-state: paused;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-intro) + 1);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: var(--s-6) var(--pad);
+  background: var(--c-ink);
+  color: var(--c-paper);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.9s var(--ease-io);
+}
+
+.intro.is-leaving {
+  clip-path: inset(0 0 100% 0);
+}
+
+.intro__top,
+.intro__bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.intro__count {
+  align-self: center;
+  justify-self: start;
+  font-size: clamp(96px, 24vw, 360px);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.07em;
+  font-variant-numeric: tabular-nums;
+}
+
+.intro__count small {
+  font-size: 0.32em;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--c-signal);
+}
+
+.intro__stages {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--s-2);
+  width: 100%;
+}
+
+.intro__stages li {
+  position: relative;
+  padding-top: var(--s-3);
+  font-family: var(--f-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--c-text-inv-2);
+  transition: color var(--t-fast);
+}
+
+.intro__stages li::before,
+.intro__stages li::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--c-line-inv);
+}
+
+.intro__stages li::after {
+  background: var(--c-signal);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+
+.intro__stages li.is-done {
+  color: var(--c-paper);
+}
+
+/* ==========================================================================
+   4. ТРЕНАЖЁР ВОЗРАЖЕНИЙ
+   ========================================================================== */
+.sim {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(100% / 12 - 1px), rgba(14, 14, 16, 0.035) calc(100% / 12 - 1px) calc(100% / 12)),
+    var(--c-paper);
+  border-top: 1px solid var(--c-line);
+}
+
+.sim__body {
+  row-gap: var(--s-6);
+  align-items: start;
+}
+
+.sim__side {
+  grid-column: 1 / span 4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+
+.sim__stage {
+  grid-column: 6 / -1;
+}
+
+.sim__lead {
+  font-size: var(--fs-lead);
+  line-height: 1.4;
+  color: var(--c-text-2);
+}
+
+/* круговой индикатор вероятности сделки */
+.sim__gauge {
+  position: relative;
+  width: min(240px, 70%);
+  aspect-ratio: 1;
+}
+
+.sim__gauge svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.sim__gauge circle {
+  fill: none;
+  stroke-width: 6;
+}
+
+.sim__gauge-track {
+  stroke: var(--c-line);
+}
+
+.sim__gauge-bar {
+  stroke: var(--c-wine);
+  stroke-linecap: butt;
+  stroke-dasharray: 326.73;
+  stroke-dashoffset: 326.73;
+  transition: stroke-dashoffset 0.9s var(--ease-out), stroke 0.4s;
+}
+
+.sim__gauge.is-hot .sim__gauge-bar {
+  stroke: var(--c-live);
+}
+
+.sim__gauge-val {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1);
+  text-align: center;
+}
+
+.sim__pct {
+  font-size: clamp(36px, 3.6vw, 56px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.sim__gauge.is-bump .sim__pct {
+  animation: sim-bump 0.5s var(--ease-out);
+}
+
+.sim__gauge.is-drop .sim__pct {
+  animation: sim-shake 0.45s var(--ease-out);
+  color: var(--c-signal);
+}
+
+@keyframes sim-bump {
+  40% { transform: scale(1.14); color: var(--c-wine); }
+}
+
+@keyframes sim-shake {
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* мини-воронка по раундам */
+.sim__funnel {
+  display: grid;
+  gap: 6px;
+}
+
+.sim__funnel li {
+  --w: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: var(--w);
+  padding: 9px 12px;
+  border: 1px solid var(--c-line-strong);
+  font-family: var(--f-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--c-text-2);
+  transition: background var(--t-med), color var(--t-med), border-color var(--t-med);
+}
+
+.sim__funnel li:nth-child(2) { --w: 92%; }
+.sim__funnel li:nth-child(3) { --w: 84%; }
+.sim__funnel li:nth-child(4) { --w: 76%; }
+.sim__funnel li:nth-child(5) { --w: 68%; }
+
+.sim__funnel li span {
+  opacity: 0.55;
+}
+
+.sim__funnel li::after {
+  margin-left: auto;
+  font-size: 13px;
+}
+
+.sim__funnel li.is-current {
+  border-color: var(--c-ink);
+  color: var(--c-ink);
+}
+
+.sim__funnel li.is-good {
+  background: var(--c-wine);
+  border-color: var(--c-wine);
+  color: var(--c-white);
+}
+
+.sim__funnel li.is-good::after { content: "✓"; }
+
+.sim__funnel li.is-ok {
+  background: var(--c-paper-3);
+  border-color: var(--c-paper-3);
+  color: var(--c-ink);
+}
+
+.sim__funnel li.is-ok::after { content: "~"; }
+
+.sim__funnel li.is-bad {
+  background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(224, 82, 95, 0.18) 6px 12px);
+  border-color: var(--c-signal);
+  color: var(--c-signal);
+}
+
+.sim__funnel li.is-bad::after { content: "✕"; }
+
+.sim__best {
+  color: var(--c-text-3);
+}
+
+/* «телефон» — тёмная карточка звонка */
+.sim__phone {
+  display: flex;
+  flex-direction: column;
+  min-height: 560px;
+  background: var(--c-ink);
+  color: var(--c-paper);
+  box-shadow: 0 50px 100px -40px rgba(107, 20, 32, 0.55);
+}
+
+.sim__phone-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  border-bottom: 1px solid var(--c-line-inv);
+}
+
+.sim__persona {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.sim__persona b {
+  display: block;
+  font-size: 15px;
+}
+
+.sim__avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--c-ink-3);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sim__avatar::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--c-ink);
+  border-radius: 50%;
+  background: var(--c-live);
+}
+
+.sim__round {
+  flex: none;
+}
+
+.sim__screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: var(--s-5);
+}
+
+.sim__nojs {
+  color: var(--c-text-inv-2);
+}
+
+/* стартовый экран */
+.sim__intro {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--s-5);
+}
+
+.sim__intro h3 {
+  font-size: var(--fs-h3);
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+
+.sim__intro h3 em {
+  color: var(--c-signal);
+}
+
+.sim__intro p {
+  max-width: 44ch;
+  color: var(--c-text-inv-2);
+}
+
+.sim__rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.sim__rules .chip {
+  border-color: var(--c-line-inv);
+  color: var(--c-text-inv-2);
+}
+
+/* пузыри сообщений */
+.sim__bubble {
+  max-width: 86%;
+  padding: 14px 18px;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.4;
+  animation: sim-in 0.45s var(--ease-out) both;
+}
+
+.sim__bubble .label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.sim__bubble--them {
+  align-self: flex-start;
+  background: var(--c-ink-2);
+  border: 1px solid var(--c-line-inv);
+}
+
+.sim__bubble--them p {
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.sim__bubble--me {
+  align-self: flex-end;
+  background: var(--c-wine);
+}
+
+.sim__bubble--me .label {
+  color: rgba(243, 241, 236, 0.7);
+}
+
+@keyframes sim-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.sim__typing {
+  align-self: flex-start;
+  display: flex;
+  gap: 5px;
+  padding: 16px 18px;
+  background: var(--c-ink-2);
+  border: 1px solid var(--c-line-inv);
+}
+
+.sim__typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c-text-inv-2);
+  animation: sim-dot 1s infinite;
+}
+
+.sim__typing i:nth-child(2) { animation-delay: 0.15s; }
+.sim__typing i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes sim-dot {
+  0%, 60%, 100% { transform: none; opacity: 0.4; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+
+/* варианты ответа */
+.sim__options {
+  display: grid;
+  gap: var(--s-2);
+  margin-top: auto;
+}
+
+.sim__opt {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  align-items: start;
+  gap: var(--s-3);
+  padding: 14px 16px;
+  text-align: left;
+  border: 1px solid var(--c-line-inv);
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--c-paper);
+  animation: sim-in 0.45s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 0.15s);
+  transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+}
+
+.sim__opt kbd {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--c-line-inv);
+  font-family: var(--f-mono);
+  font-size: 11px;
+}
+
+.sim__opt:hover,
+.sim__opt:focus-visible {
+  background: var(--c-ink-2);
+  border-color: var(--c-signal);
+  transform: translateX(4px);
+}
+
+.sim__opt:hover kbd,
+.sim__opt:focus-visible kbd {
+  background: var(--c-signal);
+  border-color: var(--c-signal);
+  color: var(--c-ink);
+}
+
+/* фидбэк после ответа */
+.sim__feedback {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-2) var(--s-4);
+  margin-top: auto;
+  padding: var(--s-4) var(--s-5);
+  border-left: 3px solid var(--fb, var(--c-paper));
+  background: var(--c-ink-2);
+  animation: sim-in 0.45s var(--ease-out) both;
+}
+
+.sim__feedback.is-good { --fb: var(--c-live); }
+.sim__feedback.is-ok { --fb: #c9a227; }
+.sim__feedback.is-bad { --fb: var(--c-signal); }
+
+.sim__delta {
+  grid-row: span 2;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: var(--fb);
+  font-variant-numeric: tabular-nums;
+}
+
+.sim__feedback b {
+  font-size: 15px;
+}
+
+.sim__feedback p {
+  font-size: 14px;
+  color: var(--c-text-inv-2);
+}
+
+.sim__next {
+  align-self: flex-end;
+}
+
+.sim__phone .btn--paper:hover {
+  --btn-fill: var(--c-signal);
+  --btn-fg-hover: var(--c-ink);
+  border-color: var(--c-signal);
+}
+
+/* итоговый экран */
+.sim__result {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  animation: sim-in 0.6s var(--ease-out) both;
+}
+
+.sim__result-big {
+  font-size: clamp(64px, 9vw, 140px);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.07em;
+}
+
+.sim__result-big em {
+  font-size: 0.5em;
+  color: var(--c-signal);
+}
+
+.sim__result h3 {
+  font-size: var(--fs-h4);
+  letter-spacing: -0.035em;
+}
+
+.sim__result p {
+  color: var(--c-text-inv-2);
+}
+
+.sim__recap {
+  display: grid;
+  gap: 6px;
+}
+
+.sim__recap li {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  gap: var(--s-3);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--c-line-inv);
+  font-size: 14px;
+}
+
+.sim__recap li span:last-child {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--c-text-inv-2);
+}
+
+.sim__recap .is-good { color: var(--c-live); }
+.sim__recap .is-ok { color: #c9a227; }
+.sim__recap .is-bad { color: var(--c-signal); }
+
+.sim__result .btn-row {
+  margin-top: auto;
+}
+
+@media (max-width: 960px) {
+  .sim__side,
+  .sim__stage {
+    grid-column: 1 / -1;
+  }
+
+  .sim__side {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--s-5);
+  }
+
+  .sim__lead,
+  .sim__best {
+    grid-column: 1 / -1;
+  }
+
+  .sim__gauge {
+    width: 100%;
+    max-width: 220px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sim__side {
+    grid-template-columns: 1fr;
+  }
+
+  .sim__gauge {
+    max-width: 180px;
+  }
+
+  .sim__phone {
+    min-height: 0;
+  }
+
+  .sim__phone-head .label {
+    display: none;
+  }
+
+  .sim__screen {
+    padding: var(--s-4);
+  }
+
+  .sim__bubble {
+    max-width: 100%;
+  }
+}
+
+/* ==========================================================================
+   5. КОНФЕТТИ + 3D-НАКЛОН + SCRAMBLE
+   ========================================================================== */
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-confetti);
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* наклон работает только после появления карточки, чтобы не ломать reveal */
+.tech-card.is-tilt {
+  transition: transform 0.15s linear, background var(--t-med), outline-color var(--t-med) !important;
+  transform-style: preserve-3d;
+}
+
+.tech-card.is-tilt-out {
+  transition: transform 0.6s var(--ease-out), background var(--t-med), outline-color var(--t-med) !important;
+}
+
+/* Блик под курсором поверх тёмной карточки */
+.tech-card.is-tilt::before {
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(224, 82, 95, 0.22), transparent 65%) !important;
+  opacity: 1 !important;
+}
+
+
+/* ==========================================================================
+   МАСШТАБ И КОМПОЗИЦИЯ РАЗДЕЛА ТРЕНАЖЁРА — СОЧНЫЙ БАЛАНС ПОД 1 ЭКРАН
+   ========================================================================== */
+.sim {
+  scroll-margin-top: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(28px, 3.4vh, 44px);
+}
+
+.sim .section-head {
+  margin-bottom: clamp(22px, 3vw, 36px);
+}
+
+.sim .section-head__meta {
+  margin-bottom: 10px;
+}
+
+.sim .section-head__title {
+  font-size: clamp(42px, 5.2vw, 84px);
+  line-height: 0.98;
+}
+
+.sim__body {
+  row-gap: var(--s-6);
+  align-items: stretch;
+}
+
+.sim__side {
+  grid-column: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+}
+
+.sim__stage {
+  grid-column: 6 / -1;
+  display: flex;
+}
+
+/* Собранная карточка-дашборд слева вровень с тёмной карточкой справа */
+.sim__panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s-5);
+  padding: clamp(20px, 2.4vw, 28px);
+  background: var(--c-paper-2);
+  border: 1px solid var(--c-line-strong);
+}
+
+.sim__meter {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.2vw, 28px);
+  padding-bottom: var(--s-5);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.sim__gauge {
+  width: clamp(120px, 12vw, 152px);
+  flex: none;
+}
+
+.sim__pct {
+  font-size: clamp(30px, 3vw, 44px);
+}
+
+.sim__meter-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sim__meter-goal {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--c-text-2);
+}
+
+.sim__best {
+  color: var(--c-wine);
+  font-size: 11.5px;
+}
+
+/* Ровный список раундов на 100% ширины */
+.sim__funnel {
+  display: grid;
+  gap: 8px;
+}
+
+.sim__funnel li,
+.sim__funnel li:nth-child(2),
+.sim__funnel li:nth-child(3),
+.sim__funnel li:nth-child(4),
+.sim__funnel li:nth-child(5) {
+  --w: 100%;
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 11.5px;
+  background: var(--c-paper);
+}
+
+.sim__funnel li.is-good {
+  background: var(--c-wine);
+}
+
+.sim__funnel li.is-ok {
+  background: var(--c-paper-3);
+}
+
+.sim__funnel li.is-bad {
+  background: repeating-linear-gradient(135deg, var(--c-paper) 0 6px, rgba(224, 82, 95, 0.16) 6px 12px);
+}
+
+.sim__phone {
+  width: 100%;
+  min-height: clamp(500px, 66vh, 620px);
+}
+
+.sim__phone-head {
+  padding: 16px var(--s-5);
+}
+
+.sim__avatar {
+  width: 40px;
+  height: 40px;
+  font-size: 13px;
+}
+
+.sim__screen {
+  padding: var(--s-5);
+  gap: var(--s-4);
+}
+
+.sim__intro {
+  gap: var(--s-5);
+}
+
+.sim__intro h3 {
+  font-size: clamp(24px, 2.4vw, 34px);
+}
+
+.sim__bubble {
+  padding: 14px 18px;
+  font-size: clamp(15px, 1.25vw, 18px);
+}
+
+.sim__bubble--them p {
+  font-size: clamp(19px, 1.65vw, 24px);
+}
+
+.sim__opt {
+  padding: 13px 16px;
+  font-size: 15px;
+  line-height: 1.38;
+}
+
+.sim__feedback {
+  padding: 14px 18px;
+}
+
+.sim__delta {
+  font-size: 32px;
+}
+
+.sim__result {
+  gap: var(--s-4);
+}
+
+.sim__result-big {
+  font-size: clamp(56px, 8vh, 108px);
+}
+
+.sim__recap li {
+  padding: 7px 0;
+  font-size: 14px;
+}
+
+@media (max-width: 960px) {
+  .sim__side,
+  .sim__stage {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .sim__meter {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.approach__sim-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--s-5);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--c-signal);
+  color: var(--c-paper);
+  transition: color var(--t-fast), border-color var(--t-fast);
+}
+
+.approach__sim-link:hover {
+  color: var(--c-signal);
+}

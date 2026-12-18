@@ -1,0 +1,454 @@
+/* ==========================================================================
+   ACHIEVEMENTS — отдельная страница «Мои достижения»
+   Единый язык «Pipeline Editorial»: острые углы, 12-колоночная сетка,
+   слоновая кость / графит / бордо, живая фильтрация и модальное превью.
+   ========================================================================== */
+
+/* ---------- Базовые переопределения ритма и типографики для страницы ---------- */
+.ach-page .section {
+  padding-block: clamp(56px, 6.5vw, 96px);
+}
+
+.ach-catalog {
+  padding-top: calc(var(--head-h) + clamp(28px, 4vw, 48px));
+}
+
+.ach-page .section-head {
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+
+.ach-page .section-head__meta {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.ach-page .section-head__title {
+  margin-top: clamp(16px, 2.2vw, 28px);
+  font-size: clamp(34px, 4.4vw + 10px, 72px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+/* на странице достижений акцентные слова — без курсива, выделены цветом */
+.ach-page .section-head__title em {
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: inherit;
+  color: var(--c-wine);
+}
+
+/* ---------- Табы фильтрации ---------- */
+.stage-tabs {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.stage-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border: 1px solid var(--c-line-strong);
+  background: transparent;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-ink);
+  white-space: nowrap;
+  transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+
+.stage-tab + .stage-tab {
+  margin-left: -1px;
+}
+
+.stage-tab span {
+  color: var(--c-text-3);
+}
+
+.stage-tab:hover {
+  background: var(--c-paper-2);
+}
+
+.stage-tab.is-active {
+  position: relative;
+  z-index: 1;
+  background: var(--c-ink);
+  border-color: var(--c-ink);
+  color: var(--c-paper);
+}
+
+.stage-tab.is-active span {
+  color: var(--c-signal);
+}
+
+/* ---------- Фильтры и сетка достижений ---------- */
+.ach-catalog__ctrl {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  margin-bottom: clamp(28px, 3.5vw, 44px);
+}
+
+.ach-counter {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--c-text-2);
+}
+
+.ach-counter strong {
+  color: var(--c-wine);
+  font-weight: 700;
+}
+
+.ach-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.2vw, 32px);
+}
+
+.ach-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(22px, 2.5vw, 32px);
+  background: var(--c-white);
+  border: 1px solid var(--c-line-strong);
+  transition:
+    transform var(--t-med) var(--ease-out),
+    border-color var(--t-med) var(--ease-out),
+    background var(--t-med) var(--ease-out);
+}
+
+.ach-card.is-hidden {
+  display: none;
+}
+
+@media (hover: hover) {
+  .ach-card:hover {
+    border-color: var(--c-wine);
+    transform: translateY(-4px);
+  }
+}
+
+.ach-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-3);
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.ach-card__tag {
+  padding: 4px 10px;
+  border: 1px solid var(--c-line-strong);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-wine);
+}
+
+/* первый блок карточки растягивается, результат прижат к низу —
+   плашки «Результат» и нижние строки в соседних карточках выровнены */
+.ach-card > div:first-child {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.ach-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-block: var(--s-5);
+}
+
+.ach-card__title {
+  font-size: clamp(20px, 1.5vw + 12px, 26px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.ach-card__org {
+  margin-top: var(--s-2);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--c-text-3);
+}
+
+.ach-card__desc {
+  margin-top: var(--s-3);
+  margin-bottom: var(--s-4);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--c-text-2);
+}
+
+.ach-card__result {
+  margin-top: auto;
+  padding: var(--s-3) var(--s-4);
+  background: var(--c-paper);
+  border-left: 2px solid var(--c-wine);
+  font-size: 14.5px;
+  line-height: 1.48;
+  color: var(--c-ink);
+}
+
+.ach-card__result strong {
+  font-weight: 700;
+  color: var(--c-wine);
+}
+
+.ach-card__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  padding-top: var(--s-4);
+  border-top: 1px dashed var(--c-line-strong);
+}
+
+.ach-card__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ach-card__skills span {
+  padding: 4px 9px;
+  background: var(--c-paper);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--c-text-2);
+}
+
+.ach-card__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-ink);
+  transition: color var(--t-fast);
+}
+
+.ach-card__open:hover {
+  color: var(--c-wine);
+}
+
+/* ---------- CTA-полоса внизу страницы ---------- */
+.ach-cta {
+  background: var(--c-wine);
+  color: var(--c-paper);
+}
+
+.ach-cta__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-6);
+}
+
+.ach-page .section.ach-cta {
+  padding-block: clamp(28px, 3.2vw, 48px);
+}
+
+.ach-cta__title {
+  margin-top: var(--s-2);
+  max-width: 44ch;
+  font-size: clamp(22px, 1.8vw + 10px, 34px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.ach-cta__title em {
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: inherit;
+  color: var(--c-text-inv-2);
+}
+
+.ach-cta .btn--paper {
+  --btn-fill: var(--c-ink);
+  --btn-fg-hover: var(--c-paper);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+
+.site-footer__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  padding-block: var(--s-5);
+}
+
+.site-footer__top:hover {
+  color: var(--c-paper);
+}
+
+/* ---------- Модальное окно деталей ---------- */
+.ach-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: var(--pad);
+  background: rgba(14, 14, 16, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--t-med) var(--ease-out), visibility 0s linear var(--t-med);
+}
+
+.ach-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.ach-modal__box {
+  width: 100%;
+  max-width: 640px;
+  max-height: 90svh;
+  overflow-y: auto;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  border: 1px solid var(--c-line-strong);
+  transform: translateY(16px);
+  transition: transform var(--t-med) var(--ease-out);
+}
+
+.ach-modal.is-open .ach-modal__box {
+  transform: none;
+}
+
+.ach-modal__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-3);
+  padding: 14px var(--s-5);
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+
+.ach-modal__close {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--c-paper);
+  padding: 6px 10px;
+  border: 1px solid var(--c-line-inv);
+  white-space: nowrap;
+  transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+
+.ach-modal__close:hover {
+  background: var(--c-wine);
+  border-color: var(--c-wine);
+}
+
+.ach-modal__body {
+  padding: clamp(22px, 3vw, 36px);
+}
+
+.ach-modal__title {
+  margin-top: 0;
+  font-size: clamp(22px, 2vw + 10px, 28px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.ach-modal__meta {
+  margin-top: var(--s-2);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--c-text-3);
+}
+
+.ach-modal__text {
+  margin-top: var(--s-4);
+  font-size: 15.5px;
+  line-height: 1.58;
+  color: var(--c-text-2);
+}
+
+.ach-modal__proof {
+  margin-top: var(--s-5);
+  padding: var(--s-4);
+  background: var(--c-white);
+  border: 1px solid var(--c-line-strong);
+}
+
+.ach-modal__proof ul {
+  margin-top: var(--s-3);
+  display: grid;
+  gap: var(--s-2);
+}
+
+.ach-modal__proof li {
+  position: relative;
+  padding-left: var(--s-4);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--c-ink);
+}
+
+.ach-modal__proof li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  font-family: var(--f-mono);
+  color: var(--c-wine);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .ach-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stage-tabs {
+    flex-wrap: nowrap;
+    width: calc(100% + var(--pad) * 2);
+    margin-inline: calc(var(--pad) * -1);
+    padding-inline: var(--pad);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .stage-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .stage-tab {
+    flex: none;
+  }
+}
